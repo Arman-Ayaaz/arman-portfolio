@@ -324,7 +324,7 @@ h1#hero-title.hero-title { font-family: "Archivo Variable", "archivo", "Arial Na
       var kTop = ptOf('.contact-knot svg', 0.52, 0.0);
       var kBot = ptOf('.contact-knot svg', 0.52, 1.0);
       if (kTop) { if (kBot) {
-        registerSegment(kBox.querySelector('#contact-knot-path'), kTop.y, kBot.y);
+        registerSegment(kBox.querySelector('#contact-knot-path'), kTop.y, kTop.y + (kBot.y - kTop.y) * 0.55);
       } }
     }
 
