@@ -82,7 +82,7 @@ h1#hero-title.hero-title { font-family: "Archivo Variable", "archivo", "Arial Na
     });
   });
 
-  // 2. Original Continuous Thread Engine (Hero, Practice, Capabilities, Worlds, Fingerprint, Contact Knot)
+  // 2. Port-to-Port Connected Thread Engine
   var svgNS = 'http://www.w3.org/2000/svg';
   function elSvg(tag, attrs) {
     var el = document.createElementNS(svgNS, tag);
@@ -90,16 +90,19 @@ h1#hero-title.hero-title { font-family: "Archivo Variable", "archivo", "Arial Na
     return el;
   }
 
-  var scrollPaths = [];
-  var globalPathEl = null;
-  var globalPathLen = 0;
+  var scrollSegments = [];
+  var heroTailEl = null;
+  var heroTailLen = 0;
+  var heroEndRing = null;
+  var heroEndDot = null;
+  var heroExitPt = null;
   var globalHeadEl = null;
 
-  function registerScrollPath(p) {
+  function registerSegment(p, yTop, yBottom) {
     var len = p.getTotalLength ? p.getTotalLength() : 600;
     p.style.strokeDasharray = len;
     p.style.strokeDashoffset = len;
-    scrollPaths.push({ el: p, len: len });
+    scrollSegments.push({ el: p, len: len, yTop: yTop, yBottom: yBottom });
   }
 
   function buildHeroThread(animateNow) {
@@ -116,9 +119,6 @@ h1#hero-title.hero-title { font-family: "Archivo Variable", "archivo", "Arial Na
     var tw = tr.width;
     var th = tr.height;
 
-    // Exact geometry inspired by reference:
-    // Origin under AR -> curve behind DE -> loop over S -> sweep behind PR to left edge ->
-    // crisp horizontal line between PRODUCTS and THAT THINK. -> loop around K -> squiggle down to ringed dot
     var ox = Math.max(24, x0 + tw * 0.055);
     var oy = Math.max(48, y0 * 0.28);
     var sx = x0 + tw * 0.36;
@@ -129,22 +129,19 @@ h1#hero-title.hero-title { font-family: "Archivo Variable", "archivo", "Arial Na
     var endX = x0 + tw * 0.835;
     var endY = Math.min(h - 36, y0 + th * 1.15);
 
+    heroExitPt = {
+      x: hr.left + endX,
+      y: hr.top + window.scrollY + h
+    };
+
     var segs = [
-      // 0 (back): origin down-right behind DESIGN
       'M ' + ox.toFixed(1) + ' ' + oy.toFixed(1) + ' C ' + (ox + tw * 0.03).toFixed(1) + ' ' + (oy + (y0 - oy) * 0.55).toFixed(1) + ', ' + (x0 + tw * 0.22).toFixed(1) + ' ' + (y0 + th * 0.04).toFixed(1) + ', ' + (x0 + tw * 0.30).toFixed(1) + ' ' + (y0 + th * 0.09).toFixed(1),
-      // 1 (front): arch over S in DESIGN
       'M ' + (x0 + tw * 0.30).toFixed(1) + ' ' + (y0 + th * 0.09).toFixed(1) + ' C ' + (x0 + tw * 0.38).toFixed(1) + ' ' + (y0 + th * 0.13).toFixed(1) + ', ' + (sx + tw * 0.02).toFixed(1) + ' ' + (sy + th * 0.05).toFixed(1) + ', ' + (x0 + tw * 0.31).toFixed(1) + ' ' + (y0 + th * 0.24).toFixed(1),
-      // 2 (back): sweep down-left behind PRODUCTS to left edge
       'M ' + (x0 + tw * 0.31).toFixed(1) + ' ' + (y0 + th * 0.24).toFixed(1) + ' C ' + (x0 + tw * 0.19).toFixed(1) + ' ' + (y0 + th * 0.33).toFixed(1) + ', ' + (x0 + tw * 0.04).toFixed(1) + ' ' + (y0 + th * 0.45).toFixed(1) + ', ' + leftEdge.toFixed(1) + ' ' + (y0 + th * 0.56).toFixed(1),
-      // 3 (front): wrap left edge into horizontal line
       'M ' + leftEdge.toFixed(1) + ' ' + (y0 + th * 0.56).toFixed(1) + ' C ' + (leftEdge - 4).toFixed(1) + ' ' + (gapY - 2).toFixed(1) + ', ' + (x0 + tw * 0.02).toFixed(1) + ' ' + gapY.toFixed(1) + ', ' + (x0 + tw * 0.08).toFixed(1) + ' ' + gapY.toFixed(1),
-      // 4 (back): crisp horizontal line across between PRODUCTS & THAT THINK.
       'M ' + (x0 + tw * 0.08).toFixed(1) + ' ' + gapY.toFixed(1) + ' L ' + (x0 + tw * 0.82).toFixed(1) + ' ' + gapY.toFixed(1),
-      // 5 (front): loop around K
       'M ' + (x0 + tw * 0.82).toFixed(1) + ' ' + gapY.toFixed(1) + ' C ' + (kx + tw * 0.06).toFixed(1) + ' ' + gapY.toFixed(1) + ', ' + (kx + tw * 0.05).toFixed(1) + ' ' + (y0 + th * 0.96).toFixed(1) + ', ' + (x0 + tw * 0.80).toFixed(1) + ' ' + (y0 + th * 0.94).toFixed(1),
-      // 6 (back): curl under K
       'M ' + (x0 + tw * 0.80).toFixed(1) + ' ' + (y0 + th * 0.94).toFixed(1) + ' C ' + (x0 + tw * 0.77).toFixed(1) + ' ' + (y0 + th * 0.91).toFixed(1) + ', ' + (x0 + tw * 0.82).toFixed(1) + ' ' + (y0 + th * 0.86).toFixed(1) + ', ' + (x0 + tw * 0.845).toFixed(1) + ' ' + (y0 + th * 0.95).toFixed(1),
-      // 7 (front): squiggle drop to ringed end-dot
       'M ' + (x0 + tw * 0.845).toFixed(1) + ' ' + (y0 + th * 0.95).toFixed(1) + ' C ' + (x0 + tw * 0.86).toFixed(1) + ' ' + (y0 + th * 1.03).toFixed(1) + ', ' + (endX - 10).toFixed(1) + ' ' + (endY - 18).toFixed(1) + ', ' + endX.toFixed(1) + ' ' + endY.toFixed(1)
     ];
 
@@ -158,17 +155,28 @@ h1#hero-title.hero-title { font-family: "Archivo Variable", "archivo", "Arial Na
       origin.setAttribute('cx', ox.toFixed(1));
       origin.setAttribute('cy', oy.toFixed(1));
     }
-    var endRing = hSec.querySelector('.hero-thread-end-ring');
-    var endDot = hSec.querySelector('.hero-thread-end-dot');
-    if (endRing) {
-      endRing.setAttribute('cx', endX.toFixed(1));
-      endRing.setAttribute('cy', endY.toFixed(1));
-      endRing.style.opacity = '1';
+    heroEndRing = hSec.querySelector('.hero-thread-end-ring');
+    heroEndDot = hSec.querySelector('.hero-thread-end-dot');
+    if (heroEndRing) {
+      heroEndRing.setAttribute('cx', endX.toFixed(1));
+      heroEndRing.setAttribute('cy', endY.toFixed(1));
+      heroEndRing.style.opacity = '1';
+      heroEndRing.style.transition = 'opacity 0.25s ease';
     }
-    if (endDot) {
-      endDot.setAttribute('cx', endX.toFixed(1));
-      endDot.setAttribute('cy', endY.toFixed(1));
-      endDot.style.opacity = '1';
+    if (heroEndDot) {
+      heroEndDot.setAttribute('cx', endX.toFixed(1));
+      heroEndDot.setAttribute('cy', endY.toFixed(1));
+      heroEndDot.style.opacity = '1';
+      heroEndDot.style.transition = 'opacity 0.25s ease';
+    }
+
+    heroTailEl = hSec.querySelector('[data-hero-thread-tail]');
+    if (heroTailEl) {
+      heroTailEl.style.visibility = 'visible';
+      heroTailEl.setAttribute('d', 'M ' + endX.toFixed(1) + ' ' + endY.toFixed(1) + ' L ' + endX.toFixed(1) + ' ' + (h + 4).toFixed(1));
+      heroTailLen = heroTailEl.getTotalLength ? heroTailEl.getTotalLength() : Math.max(40, h - endY);
+      heroTailEl.style.strokeDasharray = heroTailLen;
+      heroTailEl.style.strokeDashoffset = heroTailLen;
     }
 
     for (var i = 0; i < segs.length; i++) {
@@ -189,129 +197,21 @@ h1#hero-title.hero-title { font-family: "Archivo Variable", "archivo", "Arial Na
       }
     }
   }
-  function buildPracticeDrawing() {
-    var box = document.querySelector('.practice-drawing');
-    if (!box) return;
-    if (box.querySelector('svg')) return;
-    var svg = elSvg('svg', { viewBox: '0 0 300 480', 'aria-hidden': 'true' });
-    var d = 'M 150 0 L 150 76 C 150 105, 195 105, 195 134 C 195 162, 168 172, 165 190 L 135 190 C 132 172, 105 162, 105 134 C 105 105, 150 105, 150 76 M 138 202 L 162 202 M 142 212 L 158 212 M 150 212 L 150 255 L 228 292 L 72 328 L 228 364 L 150 398 L 150 480';
-    var path = elSvg('path', { d: d, class: 'thread-svg-line' });
-    svg.appendChild(path);
-    svg.appendChild(elSvg('circle', { cx: '195', cy: '130', r: '4.5', fill: 'var(--signal)' }));
-    svg.appendChild(elSvg('circle', { cx: '228', cy: '326', r: '4.5', fill: 'var(--signal)' }));
-    svg.appendChild(elSvg('circle', { cx: '150', cy: '398', r: '4.5', fill: 'var(--signal)' }));
-    box.appendChild(svg);
-    registerScrollPath(path);
-  }
 
-  function buildCapabilitiesThread() {
-    var orbit = document.querySelector('.capability-orbit');
-    if (!orbit) return;
-    var old = orbit.querySelector('.cap-thread-svg');
-    if (old) old.remove();
-    var w = orbit.clientWidth;
-    var h = orbit.clientHeight;
-    if (!w) return;
-    if (!h) return;
-
-    var svg = elSvg('svg', {
-      class: 'cap-thread-svg',
-      viewBox: '0 0 ' + w + ' ' + h,
-      style: 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:1;',
-      'aria-hidden': 'true'
-    });
-
-    function getPts(sel) {
-      var pts = [];
-      orbit.querySelectorAll(sel).forEach(function(li) {
-        var x = (parseFloat(li.style.left) / 100) * w;
-        var y = (parseFloat(li.style.top) / 100) * h;
-        pts.push({ x: x, y: y });
-      });
-      return pts;
-    }
-
-    function buildBranch(pts) {
-      var all = [{ x: w * 0.5, y: 0 }].concat(pts).concat([{ x: w * 0.5, y: h }]);
-      var d = 'M ' + all[0].x.toFixed(1) + ' ' + all[0].y.toFixed(1);
-      for (var i = 0; i < all.length - 1; i++) {
-        var p0 = all[i];
-        var p1 = all[i + 1];
-        var my = (p0.y + p1.y) * 0.5;
-        d += ' C ' + p0.x.toFixed(1) + ' ' + my.toFixed(1) + ', ' + p1.x.toFixed(1) + ' ' + my.toFixed(1) + ', ' + p1.x.toFixed(1) + ' ' + p1.y.toFixed(1);
-      }
-      return d;
-    }
-
-    var leftPts = getPts('.capability-product li');
-    var rightPts = getPts('.capability-ai li');
-    var pLeft = elSvg('path', { d: buildBranch(leftPts), class: 'thread-svg-line' });
-    var pRight = elSvg('path', { d: buildBranch(rightPts), class: 'thread-svg-line' });
-    svg.appendChild(pLeft);
-    svg.appendChild(pRight);
-    orbit.insertBefore(svg, orbit.firstChild);
-    registerScrollPath(pLeft);
-    registerScrollPath(pRight);
-  }
-
-  function buildFingerprint() {
-    var box = document.querySelector('.about-fingerprint');
-    if (!box) return;
-    if (box.querySelector('svg')) return;
-    var svg = elSvg('svg', { viewBox: '0 0 360 480', 'aria-hidden': 'true' });
-    var cx = 180, cy = 230;
-    var d = 'M ' + cx + ' 0 L ' + cx + ' 55 ';
-    var turns = 7.5;
-    var steps = 320;
-    for (var i = 0; i <= steps; i++) {
-      var t = i / steps;
-      var ang = t * Math.PI * 2 * turns - Math.PI / 2;
-      var r = 135 * (1 - t * 0.88);
-      var rx = r * 0.85;
-      var ry = r * 1.25;
-      var wobble = Math.sin(ang * 3) * 4 * (1 - t);
-      var x = cx + Math.cos(ang) * (rx + wobble);
-      var y = cy + Math.sin(ang) * (ry + wobble);
-      d += (i === 0 ? 'M ' : 'L ') + x.toFixed(1) + ' ' + y.toFixed(1) + ' ';
-    }
-    d += 'C 180 260, 180 390, 180 480';
-    var path = elSvg('path', { d: d, class: 'thread-svg-line' });
-    svg.appendChild(path);
-    box.appendChild(svg);
-    registerScrollPath(path);
-  }
-
-  function buildContactKnot() {
-    var box = document.querySelector('.contact-knot');
-    if (!box) return;
-    if (box.querySelector('svg')) return;
-    var svg = elSvg('svg', { viewBox: '0 0 400 400', 'aria-hidden': 'true' });
-    var d = 'M 208 0 C 208 60, 110 85, 125 160 C 140 235, 290 120, 275 215 C 260 310, 95 250, 130 165 C 165 80, 310 185, 240 265 C 170 345, 110 210, 200 220 C 260 225, 215 320, 208 400';
-    var path = elSvg('path', { d: d, class: 'thread-svg-line' });
-    var rubber = elSvg('path', { d: 'M 208 400 L 208 490', class: 'thread-svg-line', id: 'contact-rubber-line' });
-    svg.appendChild(path);
-    svg.appendChild(rubber);
-    box.appendChild(svg);
-    registerScrollPath(path);
-  }
-
-  function buildGlobalThread() {
-    var layer = document.querySelector('.thread-layer');
-    var main = document.querySelector('main');
-    if (!layer) return;
-    if (!main) return;
+  function buildAllThreads() {
+    scrollSegments = [];
     var docW = document.documentElement.clientWidth || window.innerWidth;
     var docH = document.documentElement.scrollHeight;
-    layer.setAttribute('viewBox', '0 0 ' + docW + ' ' + docH);
-    layer.style.width = '100%';
-    layer.style.height = docH + 'px';
+    var layer = document.querySelector('.thread-layer');
+    if (layer) {
+      layer.setAttribute('viewBox', '0 0 ' + docW + ' ' + docH);
+      layer.style.width = '100%';
+      layer.style.height = docH + 'px';
+      layer.querySelectorAll('.dyn-conn').forEach(function(n) { n.remove(); });
+      globalHeadEl = layer.querySelector('.thread-head');
+    }
 
-    var g = layer.querySelector('g g');
-    if (!g) return;
-    var oldGlobal = layer.querySelector('#global-spine-path');
-    if (oldGlobal) oldGlobal.remove();
-
-    function centerOf(sel, xFrac, yFrac) {
+    function ptOf(sel, xFrac, yFrac) {
       var el = document.querySelector(sel);
       if (!el) return null;
       var r = el.getBoundingClientRect();
@@ -321,62 +221,173 @@ h1#hero-title.hero-title { font-family: "Archivo Variable", "archivo", "Arial Na
       };
     }
 
-    var anchors = [
-      centerOf('.hero', 0.70, 1.0),
-      centerOf('.practice-drawing', 0.5, 0.0),
-      centerOf('.practice-drawing', 0.5, 1.0),
-      centerOf('.capability-split', 0.5, 0.5),
-      centerOf('.capability-merge', 0.5, 0.5),
-      centerOf('.eigna-flat', 0.5, 0.15),
-      centerOf('.eigna-lease', 0.5, 0.5),
-      centerOf('.eigna-inspection', 0.5, 0.5),
-      centerOf('.eigna-repair', 0.5, 0.5),
-      centerOf('.eigna-book', 0.5, 0.5),
-      centerOf('.orbit-mail', 0.5, 0.5),
-      centerOf('.orbit-assistant', 0.5, 0.5),
-      centerOf('.orbit-draft', 0.5, 0.5),
-      centerOf('.mesa-message', 0.5, 0.5),
-      centerOf('.mesa-wallet', 0.5, 0.5),
-      centerOf('.mesa-ticket', 0.5, 0.5),
-      centerOf('.mesa-bag', 0.5, 0.5),
-      centerOf('.scan-paper-main', 0.5, 0.5),
-      centerOf('.scan-extracted', 0.5, 0.5),
-      centerOf('.scribe-audio', 0.5, 0.5),
-      centerOf('.scribe-analysis', 0.5, 0.5),
-      centerOf('.scribe-charter', 0.5, 0.5),
-      centerOf('.scribe-reply', 0.5, 0.5),
-      centerOf('.credit-pan', 0.5, 0.5),
-      centerOf('.credit-assessment', 0.5, 0.5),
-      centerOf('.credit-bank', 0.5, 0.5),
-      centerOf('.credit-outcome', 0.5, 0.5),
-      centerOf('.about-fingerprint', 0.5, 0.0),
-      centerOf('.about-fingerprint', 0.5, 1.0),
-      centerOf('.contact-knot', 0.52, 0.0)
-    ].filter(Boolean);
-
-    if (anchors.length > 1) {
-      var d = 'M ' + anchors[0].x.toFixed(1) + ' ' + anchors[0].y.toFixed(1);
-      for (var i = 0; i < anchors.length - 1; i++) {
-        var a = anchors[i];
-        var b = anchors[i + 1];
-        var my = (a.y + b.y) * 0.5;
-        d += ' C ' + a.x.toFixed(1) + ' ' + my.toFixed(1) + ', ' + b.x.toFixed(1) + ' ' + my.toFixed(1) + ', ' + b.x.toFixed(1) + ' ' + b.y.toFixed(1);
+    // A. Practice Drawing SVG
+    var pBox = document.querySelector('.practice-drawing');
+    if (pBox) {
+      if (!pBox.querySelector('svg')) {
+        var pSvg = elSvg('svg', { viewBox: '0 0 300 480', 'aria-hidden': 'true' });
+        var pd = 'M 150 0 L 150 76 C 150 105, 195 105, 195 134 C 195 162, 168 172, 165 190 L 135 190 C 132 172, 105 162, 105 134 C 105 105, 150 105, 150 76 M 138 202 L 162 202 M 142 212 L 158 212 M 150 212 L 150 255 L 228 292 L 72 328 L 228 364 L 150 398 L 150 480';
+        pSvg.appendChild(elSvg('path', { d: pd, class: 'thread-svg-line' }));
+        pSvg.appendChild(elSvg('circle', { cx: '195', cy: '130', r: '4.5', fill: 'var(--signal)' }));
+        pSvg.appendChild(elSvg('circle', { cx: '228', cy: '326', r: '4.5', fill: 'var(--signal)' }));
+        pSvg.appendChild(elSvg('circle', { cx: '150', cy: '398', r: '4.5', fill: 'var(--signal)' }));
+        pBox.appendChild(pSvg);
       }
-      globalPathEl = elSvg('path', { id: 'global-spine-path', d: d, class: 'thread-path' });
-      g.insertBefore(globalPathEl, g.firstChild);
-      globalPathLen = globalPathEl.getTotalLength ? globalPathEl.getTotalLength() : 8000;
-      globalPathEl.style.strokeDasharray = globalPathLen;
-      globalPathEl.style.strokeDashoffset = globalPathLen;
-      globalHeadEl = layer.querySelector('.thread-head');
+      var pTop = ptOf('.practice-drawing svg', 0.5, 0.0);
+      var pBot = ptOf('.practice-drawing svg', 0.5, 1.0);
+      if (pTop) { if (pBot) {
+        registerSegment(pBox.querySelector('path'), pTop.y, pBot.y);
+      } }
+    }
+
+    // B. Capabilities Split-Orbit SVG
+    var orbit = document.querySelector('.capability-orbit');
+    if (orbit) {
+      var oldCap = orbit.querySelector('.cap-thread-svg');
+      if (oldCap) oldCap.remove();
+      var ow = orbit.clientWidth;
+      var oh = orbit.clientHeight;
+      if (ow) { if (oh) {
+        var cSvg = elSvg('svg', {
+          class: 'cap-thread-svg',
+          viewBox: '0 0 ' + ow + ' ' + oh,
+          style: 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:1;',
+          'aria-hidden': 'true'
+        });
+        function getPts(sel) {
+          var pts = [];
+          orbit.querySelectorAll(sel).forEach(function(li) {
+            pts.push({ x: (parseFloat(li.style.left) / 100) * ow, y: (parseFloat(li.style.top) / 100) * oh });
+          });
+          return pts;
+        }
+        function buildBranch(pts) {
+          var all = [{ x: ow * 0.5, y: 0 }].concat(pts).concat([{ x: ow * 0.5, y: oh }]);
+          var d = 'M ' + all[0].x.toFixed(1) + ' ' + all[0].y.toFixed(1);
+          for (var i = 0; i < all.length - 1; i++) {
+            var p0 = all[i], p1 = all[i + 1], my = (p0.y + p1.y) * 0.5;
+            d += ' C ' + p0.x.toFixed(1) + ' ' + my.toFixed(1) + ', ' + p1.x.toFixed(1) + ' ' + my.toFixed(1) + ', ' + p1.x.toFixed(1) + ' ' + p1.y.toFixed(1);
+          }
+          return d;
+        }
+        var pLeft = elSvg('path', { d: buildBranch(getPts('.capability-product li')), class: 'thread-svg-line' });
+        var pRight = elSvg('path', { d: buildBranch(getPts('.capability-ai li')), class: 'thread-svg-line' });
+        cSvg.appendChild(pLeft);
+        cSvg.appendChild(pRight);
+        orbit.insertBefore(cSvg, orbit.firstChild);
+        var cSplit = ptOf('.capability-split', 0.5, 0.5);
+        var cMerge = ptOf('.capability-merge', 0.5, 0.5);
+        if (cSplit) { if (cMerge) {
+          registerSegment(pLeft, cSplit.y, cMerge.y);
+          registerSegment(pRight, cSplit.y, cMerge.y);
+        } }
+      } }
+    }
+
+    // C. About Fingerprint SVG
+    var fBox = document.querySelector('.about-fingerprint');
+    if (fBox) {
+      if (!fBox.querySelector('svg')) {
+        var fSvg = elSvg('svg', { viewBox: '0 0 360 480', 'aria-hidden': 'true' });
+        var cx = 180, cy = 230, turns = 7.5, steps = 320;
+        var fd = 'M ' + cx + ' 0 L ' + cx + ' 55 ';
+        for (var i = 0; i <= steps; i++) {
+          var t = i / steps;
+          var ang = t * Math.PI * 2 * turns - Math.PI / 2;
+          var r = 135 * (1 - t * 0.88);
+          var wobble = Math.sin(ang * 3) * 4 * (1 - t);
+          var fx = cx + Math.cos(ang) * (r * 0.85 + wobble);
+          var fy = cy + Math.sin(ang) * (r * 1.25 + wobble);
+          fd += (i === 0 ? 'M ' : 'L ') + fx.toFixed(1) + ' ' + fy.toFixed(1) + ' ';
+        }
+        fd += 'C 180 260, 180 390, 180 480';
+        fSvg.appendChild(elSvg('path', { d: fd, class: 'thread-svg-line' }));
+        fBox.appendChild(fSvg);
+      }
+      var fTop = ptOf('.about-fingerprint svg', 0.5, 0.0);
+      var fBot = ptOf('.about-fingerprint svg', 0.5, 1.0);
+      if (fTop) { if (fBot) {
+        registerSegment(fBox.querySelector('path'), fTop.y, fBot.y);
+      } }
+    }
+
+    // D. Contact Knot SVG
+    var kBox = document.querySelector('.contact-knot');
+    if (kBox) {
+      if (!kBox.querySelector('svg')) {
+        var kSvg = elSvg('svg', { viewBox: '0 0 400 400', 'aria-hidden': 'true' });
+        var kd = 'M 208 0 C 208 60, 110 85, 125 160 C 140 235, 290 120, 275 215 C 260 310, 95 250, 130 165 C 165 80, 310 185, 240 265 C 170 345, 110 210, 200 220 C 260 225, 215 320, 208 400';
+        kSvg.appendChild(elSvg('path', { d: kd, class: 'thread-svg-line' }));
+        kSvg.appendChild(elSvg('path', { d: 'M 208 400 L 208 490', class: 'thread-svg-line', id: 'contact-rubber-line' }));
+        kBox.appendChild(kSvg);
+      }
+      var kTop = ptOf('.contact-knot svg', 0.52, 0.0);
+      var kBot = ptOf('.contact-knot svg', 0.52, 1.0);
+      if (kTop) { if (kBot) {
+        registerSegment(kBox.querySelector('path'), kTop.y, kBot.y);
+      } }
+    }
+
+    // E. Exact Gap Connectors on .thread-layer
+    if (layer) {
+      var g = layer.querySelector('g g');
+      if (g) {
+        function addConnector(pts) {
+          var clean = pts.filter(Boolean);
+          if (clean.length < 2) return;
+          var d = 'M ' + clean[0].x.toFixed(1) + ' ' + clean[0].y.toFixed(1);
+          for (var j = 0; j < clean.length - 1; j++) {
+            var a = clean[j], b = clean[j + 1], my = (a.y + b.y) * 0.5;
+            d += ' C ' + a.x.toFixed(1) + ' ' + my.toFixed(1) + ', ' + b.x.toFixed(1) + ' ' + my.toFixed(1) + ', ' + b.x.toFixed(1) + ' ' + b.y.toFixed(1);
+          }
+          var p = elSvg('path', { d: d, class: 'thread-path dyn-conn' });
+          g.insertBefore(p, g.firstChild);
+          registerSegment(p, clean[0].y, clean[clean.length - 1].y);
+        }
+
+        var pTopPt = ptOf('.practice-drawing svg', 0.5, 0.0);
+        var pBotPt = ptOf('.practice-drawing svg', 0.5, 1.0);
+        var cSplitPt = ptOf('.capability-split', 0.5, 0.5);
+        var cMergePt = ptOf('.capability-merge', 0.5, 0.5);
+        var fTopPt = ptOf('.about-fingerprint svg', 0.5, 0.0);
+        var fBotPt = ptOf('.about-fingerprint svg', 0.5, 1.0);
+        var kTopPt = ptOf('.contact-knot svg', 0.52, 0.0);
+
+        addConnector([heroExitPt, pTopPt]);
+        addConnector([pBotPt, cSplitPt]);
+        addConnector([
+          cMergePt,
+          ptOf('.eigna-flat', 0.5, 0.15),
+          ptOf('.eigna-lease', 0.5, 0.5),
+          ptOf('.eigna-inspection', 0.5, 0.5),
+          ptOf('.eigna-repair', 0.5, 0.5),
+          ptOf('.eigna-book', 0.5, 0.5),
+          ptOf('.orbit-mail', 0.5, 0.5),
+          ptOf('.orbit-assistant', 0.5, 0.5),
+          ptOf('.orbit-draft', 0.5, 0.5),
+          ptOf('.mesa-message', 0.5, 0.5),
+          ptOf('.mesa-wallet', 0.5, 0.5),
+          ptOf('.mesa-ticket', 0.5, 0.5),
+          ptOf('.mesa-bag', 0.5, 0.5),
+          ptOf('.scan-paper-main', 0.5, 0.5),
+          ptOf('.scan-extracted', 0.5, 0.5),
+          ptOf('.scribe-audio', 0.5, 0.5),
+          ptOf('.scribe-analysis', 0.5, 0.5),
+          ptOf('.scribe-charter', 0.5, 0.5),
+          ptOf('.scribe-reply', 0.5, 0.5),
+          ptOf('.credit-pan', 0.5, 0.5),
+          ptOf('.credit-assessment', 0.5, 0.5),
+          ptOf('.credit-bank', 0.5, 0.5),
+          ptOf('.credit-outcome', 0.5, 0.5),
+          fTopPt
+        ]);
+        addConnector([fBotPt, kTopPt]);
+      }
     }
   }
 
   buildHeroThread(false);
-  buildPracticeDrawing();
-  buildCapabilitiesThread();
-  buildFingerprint();
-  buildContactKnot();
-  buildGlobalThread();
+  buildAllThreads();
 
   setTimeout(function() {
     if (hero) { hero.setAttribute('data-hero-entrance', 'complete'); }
@@ -386,16 +397,13 @@ h1#hero-title.hero-title { font-family: "Archivo Variable", "archivo", "Arial Na
       loader.style.visibility = 'hidden';
     }
     buildHeroThread(true);
-    buildCapabilitiesThread();
-    buildGlobalThread();
+    buildAllThreads();
   }, 1600);
 
   window.addEventListener('resize', function() {
     buildHeroThread(false);
-    buildCapabilitiesThread();
-    buildGlobalThread();
+    buildAllThreads();
   });
-
   // 3. Lenis Smooth Scroll
   var lenis = null;
   if (typeof Lenis !== 'undefined') {
@@ -449,24 +457,30 @@ h1#hero-title.hero-title { font-family: "Archivo Variable", "archivo", "Arial Na
     });
 
     var vh = window.innerHeight;
-    scrollPaths.forEach(function(item) {
-      var r = item.el.getBoundingClientRect();
-      var prog = Math.max(0, Math.min(1, (vh * 0.85 - r.top) / (r.height + vh * 0.35)));
-      item.el.style.strokeDashoffset = (item.len * (1 - prog)).toFixed(1);
-    });
+    var penY = y + vh * 0.72;
 
-    if (globalPathEl) {
-      var maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
-      var gProg = Math.max(0, Math.min(1, (y + vh * 0.35) / (maxScroll + vh * 0.35)));
-      var drawLen = globalPathLen * gProg;
-      globalPathEl.style.strokeDashoffset = (globalPathLen - drawLen).toFixed(1);
-      if (globalHeadEl) {
-        if (globalPathEl.getPointAtLength) {
-          var pt = globalPathEl.getPointAtLength(drawLen);
-          globalHeadEl.setAttribute('cx', pt.x.toFixed(1));
-          globalHeadEl.setAttribute('cy', pt.y.toFixed(1));
-          globalHeadEl.style.opacity = gProg > 0.01 ? '1' : '0';
-        }
+    if (heroTailEl) {
+      var tailProg = Math.max(0, Math.min(1, y / Math.max(80, vh * 0.28)));
+      heroTailEl.style.strokeDashoffset = (heroTailLen * (1 - tailProg)).toFixed(1);
+      if (heroEndRing) heroEndRing.style.opacity = y > 6 ? '0' : '1';
+      if (heroEndDot) heroEndDot.style.opacity = y > 6 ? '0' : '1';
+    }
+
+    var activeHeadPt = null;
+    scrollSegments.forEach(function(seg) {
+      var span = Math.max(1, seg.yBottom - seg.yTop);
+      var prog = Math.max(0, Math.min(1, (penY - seg.yTop) / span));
+      var drawLen = seg.len * prog;
+      seg.el.style.strokeDashoffset = (seg.len - drawLen).toFixed(1);
+      if (seg.el.classList.contains('dyn-conn')) { if (prog > 0) { if (prog < 1) { if (seg.el.getPointAtLength) { activeHeadPt = seg.el.getPointAtLength(drawLen); } } } });
+
+    if (globalHeadEl) {
+      if (activeHeadPt) {
+        globalHeadEl.setAttribute('cx', activeHeadPt.x.toFixed(1));
+        globalHeadEl.setAttribute('cy', activeHeadPt.y.toFixed(1));
+        globalHeadEl.style.opacity = '1';
+      } else {
+        globalHeadEl.style.opacity = '0';
       }
     }
 
@@ -479,6 +493,7 @@ h1#hero-title.hero-title { font-family: "Archivo Variable", "archivo", "Arial Na
     });
 
     requestAnimationFrame(tick);
+  }  requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
 
