@@ -44,7 +44,7 @@ html, body { margin: 0 !important; padding: 0 !important; background: #050505 !i
 .practice-intro h2, .world-eigna h3, .world-mesa h3, .world-scribe h3, .about-story h2 { color: var(--black) !important; }
 .capabilities h2 span:last-child, .contact-dialog-intro h3 span { color: var(--signal) !important; }
 .site-header a, .site-header button { color: #fff !important; }
-.contact-form-close { background: transparent !important; color: var(--ivory) !important; opacity: 1 !important; } .contact-form-close svg path { stroke: var(--ivory) !important; stroke-width: 2 !important; }
+.contact-form-close { background: transparent !important; color: #f1eee6 !important; opacity: 1 !important; z-index: 20 !important; padding: 12px !important; border: 0 !important; box-shadow: none !important; } .contact-form-close svg { width: 18px !important; height: 18px !important; display: block !important; } .contact-form-close svg path { stroke: #f1eee6 !important; stroke-width: 2 !important; } button.contact-thread-grip { background: transparent !important; border: 0 !important; box-shadow: none !important; }
 .hero[data-hero-entrance="complete"] .hero-thread-layer { opacity: 1 !important; visibility: visible !important; transition: opacity 0.6s ease; }
 .hero[data-hero-entrance="complete"] .hero-line-reveal { opacity: 1 !important; filter: none !important; transform: none !important; transition: opacity 0.7s ease, filter 0.7s ease, transform 0.7s var(--ease-physical); }
 .thread-layer { height: auto !important; contain: layout style !important; overflow: visible !important; pointer-events: none !important; }
@@ -457,7 +457,7 @@ h1#hero-title.hero-title { font-family: "Archivo Variable", "archivo", "Arial Na
     });
 
     var vh = window.innerHeight;
-    var penY = y + vh * 0.72;
+    var penY = y + vh * 0.78;
 
     if (heroTailEl) {
       var tailProg = Math.max(0, Math.min(1, y / Math.max(80, vh * 0.28)));
@@ -466,7 +466,7 @@ h1#hero-title.hero-title { font-family: "Archivo Variable", "archivo", "Arial Na
       if (heroEndDot) heroEndDot.style.opacity = y > 6 ? '0' : '1';
     }
 
-    var atBottom = (y + vh) >= (document.documentElement.scrollHeight - 24);
+    var atBottom = (y + vh) >= (document.documentElement.scrollHeight - 120);
     var activeHeadPt = null;
     scrollSegments.forEach(function(seg) {
       var span = Math.max(1, seg.yBottom - seg.yTop);
