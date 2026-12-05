@@ -472,7 +472,8 @@ h1#hero-title.hero-title { font-family: "Archivo Variable", "archivo", "Arial Na
       var prog = Math.max(0, Math.min(1, (penY - seg.yTop) / span));
       var drawLen = seg.len * prog;
       seg.el.style.strokeDashoffset = (seg.len - drawLen).toFixed(1);
-      if (seg.el.classList.contains('dyn-conn')) { if (prog > 0) { if (prog < 1) { if (seg.el.getPointAtLength) { activeHeadPt = seg.el.getPointAtLength(drawLen); } } } });
+      if (seg.el.classList.contains('dyn-conn')) { if (prog > 0) { if (prog < 1) { if (seg.el.getPointAtLength) { activeHeadPt = seg.el.getPointAtLength(drawLen); } } } }
+    });
 
     if (globalHeadEl) {
       if (activeHeadPt) {
