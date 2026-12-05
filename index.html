@@ -44,7 +44,7 @@ html, body { margin: 0 !important; padding: 0 !important; background: #050505 !i
 .practice-intro h2, .world-eigna h3, .world-mesa h3, .world-scribe h3, .about-story h2 { color: var(--black) !important; }
 .capabilities h2 span:last-child, .contact-dialog-intro h3 span { color: var(--signal) !important; }
 .site-header a, .site-header button { color: #fff !important; }
-.contact-form-close { background: transparent !important; color: var(--ivory) !important; }
+.contact-form-close { background: transparent !important; color: var(--ivory) !important; opacity: 1 !important; } .contact-form-close svg path { stroke: var(--ivory) !important; stroke-width: 2 !important; }
 .hero[data-hero-entrance="complete"] .hero-thread-layer { opacity: 1 !important; visibility: visible !important; transition: opacity 0.6s ease; }
 .hero[data-hero-entrance="complete"] .hero-line-reveal { opacity: 1 !important; filter: none !important; transform: none !important; transition: opacity 0.7s ease, filter 0.7s ease, transform 0.7s var(--ease-physical); }
 .thread-layer { height: auto !important; contain: layout style !important; overflow: visible !important; pointer-events: none !important; }
@@ -316,15 +316,15 @@ h1#hero-title.hero-title { font-family: "Archivo Variable", "archivo", "Arial Na
     if (kBox) {
       if (!kBox.querySelector('svg')) {
         var kSvg = elSvg('svg', { viewBox: '0 0 400 400', 'aria-hidden': 'true' });
-        var kd = 'M 208 0 C 208 60, 110 85, 125 160 C 140 235, 290 120, 275 215 C 260 310, 95 250, 130 165 C 165 80, 310 185, 240 265 C 170 345, 110 210, 200 220 C 260 225, 215 320, 208 400';
-        kSvg.appendChild(elSvg('path', { d: kd, class: 'thread-svg-line' }));
-        kSvg.appendChild(elSvg('path', { d: 'M 208 400 L 208 490', class: 'thread-svg-line', id: 'contact-rubber-line' }));
+        kSvg.appendChild(elSvg('path', { d: 'M 208 0 L 208 400', class: 'thread-svg-line', id: 'contact-knot-path' }));
+        kSvg.appendChild(elSvg('path', { d: 'M 208 400 L 208 465', class: 'thread-svg-line', id: 'contact-rubber-line' }));
         kBox.appendChild(kSvg);
       }
+      if (window.__renderContactKnot) { window.__renderContactKnot(0, 0, 0); }
       var kTop = ptOf('.contact-knot svg', 0.52, 0.0);
       var kBot = ptOf('.contact-knot svg', 0.52, 1.0);
       if (kTop) { if (kBot) {
-        registerSegment(kBox.querySelector('path'), kTop.y, kBot.y);
+        registerSegment(kBox.querySelector('#contact-knot-path'), kTop.y, kBot.y);
       } }
     }
 
@@ -466,10 +466,11 @@ h1#hero-title.hero-title { font-family: "Archivo Variable", "archivo", "Arial Na
       if (heroEndDot) heroEndDot.style.opacity = y > 6 ? '0' : '1';
     }
 
+    var atBottom = (y + vh) >= (document.documentElement.scrollHeight - 24);
     var activeHeadPt = null;
     scrollSegments.forEach(function(seg) {
       var span = Math.max(1, seg.yBottom - seg.yTop);
-      var prog = Math.max(0, Math.min(1, (penY - seg.yTop) / span));
+      var prog = atBottom ? 1 : Math.max(0, Math.min(1, (penY - seg.yTop) / span));
       var drawLen = seg.len * prog;
       seg.el.style.strokeDashoffset = (seg.len - drawLen).toFixed(1);
       if (seg.el.classList.contains('dyn-conn')) { if (prog > 0) { if (prog < 1) { if (seg.el.getPointAtLength) { activeHeadPt = seg.el.getPointAtLength(drawLen); } } } }
@@ -506,35 +507,86 @@ h1#hero-title.hero-title { font-family: "Archivo Variable", "archivo", "Arial Na
     });
   });
 
-  // 7. Pull to Untangle Interactive Grip (stretches live rubber thread)
+  // 7. Pull to Untangle Interactive Grip (live knot untangling + exact grip alignment)
   var grip = document.querySelector('.contact-thread-grip');
   var contactSec = document.querySelector('.contact-finale');
-  var rubberLine = document.getElementById('contact-rubber-line');
+  var knotBox = document.querySelector('.contact-knot');
+
+  window.__renderContactKnot = function(untangleT, dxPx, dyPx) {
+    var knotPath = document.getElementById('contact-knot-path');
+    var rubberLine = document.getElementById('contact-rubber-line');
+    if (!knotPath) return;
+    if (!knotBox) return;
+    var br = knotBox.getBoundingClientRect();
+    var scale = br.width > 0 ? (400 / br.width) : 1;
+
+    // Exact grip center in 400x400 SVG space
+    var gx = 208;
+    var gy = 465;
+    if (grip) {
+      var gr = grip.getBoundingClientRect();
+      gx = (gr.left + gr.width * 0.5 - br.left) * scale;
+      gy = (gr.top + gr.height * 0.5 - br.top) * scale;
+    }
+
+    var t = Math.max(0, Math.min(1, untangleT || 0));
+    function lerp(a, b) { return a + (b - a) * t; }
+
+    // 4-loop organic tangle morphing smoothly into a straight line to (208, 400)
+    var pts = [
+      [208, 0],
+      [lerp(208, 208), lerp(45, 50), lerp(110, 208), lerp(10, 80), lerp(95, 208), lerp(115, 110)],
+      [lerp(80, 208), lerp(215, 150), lerp(285, 208), lerp(195, 175), lerp(270, 208), lerp(85, 200)],
+      [lerp(255, 208), lerp(-5, 225), lerp(115, 208), lerp(75, 240), lerp(135, 208), lerp(170, 260)],
+      [lerp(160, 208), lerp(285, 285), lerp(340, 208), lerp(255, 305), lerp(320, 208), lerp(145, 325)],
+      [lerp(300, 208), lerp(45, 345), lerp(115, 208), lerp(130, 360), lerp(150, 208), lerp(255, 375)],
+      [lerp(185, 208), lerp(360, 385), lerp(290, 208), lerp(340, 392), lerp(260, 208), lerp(240, 398)],
+      [lerp(230, 208), lerp(155, 399), lerp(155, 208), lerp(250, 400), lerp(208, 208), 400]
+    ];
+
+    var d = 'M ' + pts[0][0].toFixed(1) + ' ' + pts[0][1].toFixed(1);
+    for (var i = 1; i < pts.length; i++) {
+      var c = pts[i];
+      d += ' C ' + c[0].toFixed(1) + ' ' + c[1].toFixed(1) + ', ' + c[2].toFixed(1) + ' ' + c[3].toFixed(1) + ', ' + c[4].toFixed(1) + ' ' + c[5].toFixed(1);
+    }
+    knotPath.setAttribute('d', d);
+    knotPath.style.strokeDasharray = 'none';
+    knotPath.style.strokeDashoffset = '0';
+
+    if (rubberLine) {
+      var rdx = (dxPx || 0) * scale;
+      rubberLine.setAttribute('d', 'M 208 400 Q ' + (208 + rdx * 0.35).toFixed(1) + ' ' + ((400 + gy) * 0.5).toFixed(1) + ', ' + gx.toFixed(1) + ' ' + gy.toFixed(1));
+    }
+  };
+
   if (grip) {
     var dragging = false;
-    var sx = 0, sy = 0, lastDx = 0, lastDy = 0;
+    var sx = 0, sy = 0, lastDx = 0, lastDy = 0, moved = false;
     grip.addEventListener('pointerdown', function(e) {
       dragging = true;
+      moved = false;
       sx = e.clientX; sy = e.clientY; lastDx = 0; lastDy = 0;
       grip.setPointerCapture(e.pointerId);
       if (contactSec) contactSec.setAttribute('data-contact-phase', 'pulling');
     });
     grip.addEventListener('pointermove', function(e) {
       if (!dragging) return;
-      lastDx = Math.max(-70, Math.min(70, e.clientX - sx));
-      lastDy = Math.max(-30, Math.min(90, e.clientY - sy));
+      lastDx = Math.max(-90, Math.min(90, e.clientX - sx));
+      lastDy = Math.max(-30, Math.min(120, e.clientY - sy));
+      if (Math.abs(lastDx) > 4) moved = true;
+      if (Math.abs(lastDy) > 4) moved = true;
       grip.style.transform = 'translate(' + lastDx + 'px, ' + lastDy + 'px)';
-      if (rubberLine) {
-        rubberLine.setAttribute('d', 'M 208 400 Q ' + (208 + lastDx * 0.4).toFixed(1) + ' 445, ' + (208 + lastDx).toFixed(1) + ' ' + (490 + lastDy).toFixed(1));
-      }
+      var pullT = Math.max(0, Math.min(1, lastDy / 95));
+      if (window.__renderContactKnot) window.__renderContactKnot(pullT, lastDx, lastDy);
     });
     var stopDrag = function() {
       if (!dragging) return;
       dragging = false;
+      var shouldOpen = lastDy > 55 || !moved;
       grip.style.transform = 'translate(0, 0)';
-      if (rubberLine) { rubberLine.setAttribute('d', 'M 208 400 L 208 490'); }
+      if (window.__renderContactKnot) window.__renderContactKnot(0, 0, 0);
       if (contactSec) contactSec.setAttribute('data-contact-phase', 'idle');
-      if (Math.abs(lastDy) > 40) {
+      if (shouldOpen) {
         var dlg = document.querySelector('dialog.contact-dialog');
         if (dlg) {
           if (typeof dlg.showModal === 'function') dlg.showModal();
@@ -544,8 +596,8 @@ h1#hero-title.hero-title { font-family: "Archivo Variable", "archivo", "Arial Na
     };
     grip.addEventListener('pointerup', stopDrag);
     grip.addEventListener('pointercancel', stopDrag);
+    setTimeout(function() { if (window.__renderContactKnot) window.__renderContactKnot(0, 0, 0); }, 200);
   }
-
   // 8. Contact Modal
   var dialog = document.querySelector('dialog.contact-dialog');
   var openBtns = document.querySelectorAll('.contact-pull');
