@@ -4820,10 +4820,10 @@
   </style>
   <a class="skip-link" href="#main-content">Skip to content</a>
   <div class="site-loader" role="status" aria-label="Opening Arman's portfolio" data-lenis-prevent="true" style="z-index:9999;background:#050505">
-    <div class="loader-stage" style="position:relative;width:min(620px,88vw);display:flex;align-items:center;justify-content:center">
-      <svg class="loader-signature" viewBox="0 0 640 200" style="width:100%;height:auto;overflow:visible;filter:drop-shadow(0 0 10px rgba(255,59,18,0.35))" aria-hidden="true">
-        <path class="loader-thread-path" d="M 38,144 C 68,140 94,42 114,28 C 128,18 134,116 142,144 C 146,156 122,126 76,104 C 102,94 146,96 172,96 C 186,96 188,82 198,84 C 206,86 196,136 208,136 C 222,136 226,84 242,84 C 254,84 252,136 260,136 C 268,136 272,84 288,84 C 300,84 298,136 308,136 C 318,136 322,84 338,84 C 350,84 348,136 364,136 C 378,136 404,90 388,84 C 370,78 354,116 370,136 C 384,150 404,112 406,88 C 406,108 408,136 422,136 C 436,136 440,84 456,84 C 468,84 466,136 476,136 C 486,136 492,84 508,84 C 522,84 518,136 538,134 C 562,132 586,112 612,102" fill="none" stroke="#FF3B12" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" style="opacity:1"></path>
-        <circle class="loader-pen" cx="38" cy="144" r="4.5" fill="#FF3B12" style="opacity:0"></circle>
+    <div class="loader-stage" style="position:relative;width:100vw;display:flex;align-items:center;justify-content:center;overflow:visible">
+      <svg class="loader-signature" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMid meet" style="width:100vw;max-width:none;height:auto;overflow:visible;filter:drop-shadow(0 0 14px rgba(255,59,18,0.42))" aria-hidden="true">
+        <path class="loader-thread-path" d="M -120,214 C 10,214 130,256 220,216 C 266,196 296,62 324,42 C 344,28 348,184 358,220 C 364,238 332,192 268,162 C 306,148 364,152 400,152 C 420,152 422,130 438,134 C 450,138 436,214 454,214 C 474,214 480,132 504,132 C 522,132 518,214 532,214 C 546,214 552,132 576,132 C 594,132 590,214 606,214 C 622,214 628,132 652,132 C 670,132 666,214 690,214 C 712,214 750,142 726,132 C 698,122 674,182 698,214 C 720,236 750,176 754,138 C 754,170 756,214 778,214 C 800,214 806,132 830,132 C 848,132 844,214 860,214 C 876,214 886,132 910,132 C 932,132 924,214 958,210 C 1018,202 1084,124 1168,142 C 1236,156 1288,128 1350,116" fill="none" stroke="#FF3B12" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" style="opacity:1"></path>
+        <circle class="loader-pen" cx="-120" cy="214" r="5.5" fill="#FF3B12" style="opacity:0"></circle>
       </svg>
     </div>
   </div><noscript>
@@ -6305,7 +6305,7 @@
             requestAnimationFrame(function () { wordmark.style.opacity = '1'; });
           }
           var drawStart = null;
-          var drawDur = 1350;
+          var drawDur = 1550;
           var stepLoader = function (ts) {
             if (!drawStart) drawStart = ts;
             var t = (ts - drawStart) / drawDur;
@@ -6641,7 +6641,7 @@
         if (hero) { hero.setAttribute('data-hero-entrance', 'complete'); }
         if (loader) {
           loader.style.opacity = '0';
-          loader.style.transform = 'translateY(-16px)';
+          loader.style.transform = 'scale(1.03)';
           loader.style.pointerEvents = 'none';
           setTimeout(function () {
             loader.style.visibility = 'hidden';
@@ -6650,7 +6650,7 @@
         }
         buildHeroThread(true);
         buildAllThreads();
-      }, 1650);
+      }, 1850);
 
       window.addEventListener('resize', function () {
         buildHeroThread(false);
