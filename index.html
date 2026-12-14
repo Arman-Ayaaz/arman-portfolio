@@ -3476,6 +3476,33 @@
       transform: rotate(-8deg)
     }
 
+    @media (prefers-reduced-motion: no-preference) {
+      .scan-paper>svg {
+        will-change: translate, rotate;
+        transition: translate .14s ease-out, rotate .14s ease-out
+      }
+      .scan-paper-acme>svg {
+        translate: calc(var(--scan-scroll, 0) * -10px) calc(var(--scan-scroll, 0) * 18px);
+        rotate: calc(var(--scan-scroll, 0) * -2.5deg)
+      }
+      .scan-paper-river>svg {
+        translate: calc(var(--scan-scroll, 0) * -4px) calc(var(--scan-scroll, 0) * -14px);
+        rotate: calc(var(--scan-scroll, 0) * -1.8deg)
+      }
+      .scan-paper-main>svg {
+        translate: calc(var(--scan-scroll, 0) * 6px) calc(var(--scan-scroll, 0) * -22px);
+        rotate: calc(var(--scan-scroll, 0) * 2deg)
+      }
+      .scan-paper-front>svg {
+        translate: calc(var(--scan-scroll, 0) * -12px) calc(var(--scan-scroll, 0) * -28px);
+        rotate: calc(var(--scan-scroll, 0) * -3deg)
+      }
+      .scan-paper-rejected>svg {
+        translate: calc(var(--scan-scroll, 0) * 8px) calc(var(--scan-scroll, 0) * 16px);
+        rotate: calc(var(--scan-scroll, 0) * 1.5deg)
+      }
+    }
+
     .scan-overlay {
       pointer-events: none;
       z-index: 25;
@@ -6795,6 +6822,28 @@
           form.reset();
         }, 2000);
       });
+    }
+    // Subtle scroll parallax & fan-out for stacked invoice sheets
+    var scanMain = document.querySelector('.scan-paper-main');
+    var scanSec = scanMain ? scanMain.closest('article') : null;
+    if (scanSec) {
+      var scanRaf = 0;
+      var updateScanScroll = function () {
+        scanRaf = 0;
+        var rect = scanSec.getBoundingClientRect();
+        var vh = window.innerHeight || 900;
+        var center = rect.top + rect.height * 0.5;
+        var norm = (vh * 0.5 - center) / (vh * 0.85);
+        if (norm < -1) norm = -1;
+        if (norm > 1) norm = 1;
+        scanSec.style.setProperty('--scan-scroll', norm.toFixed(4));
+      };
+      var onScanScroll = function () {
+        if (!scanRaf) scanRaf = requestAnimationFrame(updateScanScroll);
+      };
+      window.addEventListener('scroll', onScanScroll, { passive: true });
+      window.addEventListener('resize', onScanScroll, { passive: true });
+      updateScanScroll();
     }
 }) ();
   </script>
