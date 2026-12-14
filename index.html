@@ -4262,6 +4262,26 @@
       opacity: .3
     }
 
+    .credit-pan, .credit-gst, .credit-bank, .credit-itr {
+      pointer-events: auto;
+      cursor: pointer;
+      transition: transform .32s cubic-bezier(.22, 1, .36, 1), filter .32s ease
+    }
+    .credit-pan:hover, .credit-gst:hover, .credit-bank:hover, .credit-itr:hover {
+      transform: translateY(-10px) scale(1.035);
+      filter: drop-shadow(0 18px 34px rgba(0, 0, 0, .65));
+      z-index: 30 !important
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .credit-pan>svg, .credit-gst>svg, .credit-bank>svg, .credit-itr>svg {
+        will-change: translate, rotate;
+        transition: translate .14s ease-out, rotate .14s ease-out
+      }
+      .credit-pan>svg { translate: calc(var(--credit-scroll, 0) * -8px) calc(var(--credit-scroll, 0) * -18px); rotate: calc(var(--credit-scroll, 0) * -2deg) }
+      .credit-gst>svg { translate: calc(var(--credit-scroll, 0) * 6px) calc(var(--credit-scroll, 0) * -22px); rotate: calc(var(--credit-scroll, 0) * 1.8deg) }
+      .credit-bank>svg { translate: calc(var(--credit-scroll, 0) * -10px) calc(var(--credit-scroll, 0) * 16px); rotate: calc(var(--credit-scroll, 0) * -1.5deg) }
+      .credit-itr>svg { translate: calc(var(--credit-scroll, 0) * 8px) calc(var(--credit-scroll, 0) * 20px); rotate: calc(var(--credit-scroll, 0) * 2deg) }
+    }
     .credit-pan {
       z-index: 19;
       width: 16%;
@@ -4488,7 +4508,27 @@
         padding-top: 8px
       }
 
-      .credit-pan {
+      .credit-pan, .credit-gst, .credit-bank, .credit-itr {
+      pointer-events: auto;
+      cursor: pointer;
+      transition: transform .32s cubic-bezier(.22, 1, .36, 1), filter .32s ease
+    }
+    .credit-pan:hover, .credit-gst:hover, .credit-bank:hover, .credit-itr:hover {
+      transform: translateY(-10px) scale(1.035);
+      filter: drop-shadow(0 18px 34px rgba(0, 0, 0, .65));
+      z-index: 30 !important
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .credit-pan>svg, .credit-gst>svg, .credit-bank>svg, .credit-itr>svg {
+        will-change: translate, rotate;
+        transition: translate .14s ease-out, rotate .14s ease-out
+      }
+      .credit-pan>svg { translate: calc(var(--credit-scroll, 0) * -8px) calc(var(--credit-scroll, 0) * -18px); rotate: calc(var(--credit-scroll, 0) * -2deg) }
+      .credit-gst>svg { translate: calc(var(--credit-scroll, 0) * 6px) calc(var(--credit-scroll, 0) * -22px); rotate: calc(var(--credit-scroll, 0) * 1.8deg) }
+      .credit-bank>svg { translate: calc(var(--credit-scroll, 0) * -10px) calc(var(--credit-scroll, 0) * 16px); rotate: calc(var(--credit-scroll, 0) * -1.5deg) }
+      .credit-itr>svg { translate: calc(var(--credit-scroll, 0) * 8px) calc(var(--credit-scroll, 0) * 20px); rotate: calc(var(--credit-scroll, 0) * 2deg) }
+    }
+    .credit-pan {
         width: 32.6%;
         top: 23.5%;
         left: 9.2%
@@ -5937,11 +5977,11 @@
       <article id="creditflow" class="project-world creditflow-world" data-world="creditflow"
         data-thread-scene="world-creditflow" aria-labelledby="creditflow-title">
         <div class="credit-field">
-          <p class="world-kicker">06<!-- --> / <!-- -->Digital Lending</p>
-          <p class="world-description"><span class="project-statement-desktop">Apply for a business loan, submit
-              financial<br />documents and move from eligibility to disbursement.</span><span
-              class="project-statement-mobile"><span>Apply for a business loan, submit</span><span>financial documents
-                and move from</span><span>eligibility to disbursement.</span></span></p>
+          <p class="world-kicker">06<!-- --> / <!-- -->AI Systems &amp; Agents</p>
+          <p class="world-description"><span class="project-statement-desktop">Connect datasets, evaluate model
+              financial<br />documents and move from training to live inference.</span><span
+              class="project-statement-mobile"><span>Connect datasets, evaluate model</span><span>benchmarks
+                and move from</span><span>training to live inference.</span></span></p>
           <p class="sr-only">Business lending journey: application, documents, financial assessment, eligibility,
             approval and disbursement.</p>
           <div class="world-composition">
@@ -5949,12 +5989,12 @@
                 xmlns="http://www.w3.org/2000/svg" role="img"
                 aria-label="PAN identity card with masked personal details">
                 <rect x="1" y="1" width="298" height="158" rx="5" class="credit-paper"></rect>
-                <g fill="currentColor"><text class="credit-paper-heading" x="20" y="39" font-size="30">PAN</text>
-                  <g font-size="8" text-anchor="end"><text x="280" y="25">PERMANENT ACCOUNT</text><text x="280"
-                      y="38">NUMBER</text></g><text x="90" y="77" font-size="7" opacity=".55">ACCOUNT HOLDER</text><text
-                    x="90" y="93" font-size="11">NAME WITHHELD</text><text x="90" y="119" font-size="16"
+                <g fill="currentColor"><text class="credit-paper-heading" x="20" y="39" font-size="30">API KEY</text>
+                  <g font-size="8" text-anchor="end"><text x="280" y="25">NEURAL ACCESS</text><text x="280"
+                      y="38">TOKEN</text></g><text x="90" y="77" font-size="7" opacity=".55">PROJECT OWNER</text><text
+                    x="90" y="93" font-size="11">ARMAN STUDIO</text><text x="90" y="119" font-size="16"
                     letter-spacing="1">â€¢â€¢â€¢â€¢â€¢1234â€¢</text><text x="90" y="140" font-size="7"
-                    opacity=".55">IDENTITY RECORD</text>
+                    opacity=".55">ACCESS RECORD</text>
                 </g>
                 <path d="M20 53h260" class="credit-paper-rule"></path>
                 <rect x="20" y="69" width="51" height="71" rx="1" fill="currentColor" opacity=".06"></rect>
@@ -5970,24 +6010,24 @@
                 xmlns="http://www.w3.org/2000/svg" role="img"
                 aria-label="GST return with filing period, masked GSTIN and tax summary">
                 <rect x="1" y="1" width="268" height="388" class="credit-paper"></rect>
-                <g fill="currentColor"><text class="credit-paper-heading" x="24" y="54" font-size="40">GST</text>
-                  <g font-size="9" text-anchor="end"><text x="246" y="30">TAX RETURN</text><text x="246" y="46">GSTR
-                      3B</text></g>
-                  <g font-size="8" opacity=".55"><text x="24" y="99">RETURN PERIOD</text><text x="246" y="99"
-                      text-anchor="end">FILING STATUS</text><text x="24" y="162">GSTIN</text></g>
-                  <g font-size="13"><text x="24" y="119">FY 2024/25</text><text x="246" y="119"
-                      text-anchor="end">FILED</text><text x="24" y="184"
+                <g fill="currentColor"><text class="credit-paper-heading" x="24" y="54" font-size="40">MODEL</text>
+                  <g font-size="9" text-anchor="end"><text x="246" y="30">BENCHMARK</text><text x="246" y="46">v4.2
+                      </text></g>
+                  <g font-size="8" opacity=".55"><text x="24" y="99">EVAL WINDOW</text><text x="246" y="99"
+                      text-anchor="end">DEPLOY STATUS</text><text x="24" y="162">MODEL ID</text></g>
+                  <g font-size="13"><text x="24" y="119">Q4 2025</text><text x="246" y="119"
+                      text-anchor="end">ACTIVE</text><text x="24" y="184"
                       letter-spacing="2">â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢</text></g><text x="24" y="222"
-                    font-size="11" font-weight="500">RETURN SUMMARY</text>
-                  <g font-size="8" opacity=".55"><text x="24" y="247">PARTICULARS</text><text x="246" y="247"
-                      text-anchor="end">AMOUNT</text></g>
-                  <g font-size="11"><text x="24" y="272">Outward supplies</text><text x="246" y="272"
+                    font-size="11" font-weight="500">EVAL SUMMARY</text>
+                  <g font-size="8" opacity=".55"><text x="24" y="247">BENCHMARK</text><text x="246" y="247"
+                      text-anchor="end">SCORE</text></g>
+                  <g font-size="11"><text x="24" y="272">Reasoning score</text><text x="246" y="272"
                       text-anchor="end">â€¢â€¢â€¢</text></g>
-                  <g font-size="11"><text x="24" y="299">Input tax credit</text><text x="246" y="299"
+                  <g font-size="11"><text x="24" y="299">Context recall</text><text x="246" y="299"
                       text-anchor="end">â€¢â€¢â€¢</text></g>
-                  <g font-size="11"><text x="24" y="326">Tax paid</text><text x="246" y="326"
-                      text-anchor="end">â€¢â€¢â€¢</text></g><text x="24" y="370" font-size="8" opacity=".55">MONTHLY
-                    RETURN</text><text x="246" y="370" font-size="8" text-anchor="end" opacity=".55">01 / 01</text>
+                  <g font-size="11"><text x="24" y="326">Safety pass</text><text x="246" y="326"
+                      text-anchor="end">â€¢â€¢â€¢</text></g><text x="24" y="370" font-size="8" opacity=".55">BENCHMARK
+                    REPORT</text><text x="246" y="370" font-size="8" text-anchor="end" opacity=".55">01 / 01</text>
                 </g>
                 <path d="M24 72h222M24 139h222M24 233h222M24 348h222" class="credit-paper-rule"></path>
                 <g class="credit-scan" aria-hidden="true">
@@ -5995,36 +6035,36 @@
                 </g>
               </svg></div>
             <div class="credit-application">
-              <p>APPLICATION / 0248</p>
-              <div><span>REQUESTED AMOUNT</span><strong>â‚¹25L</strong></div>
+              <p>PIPELINE / 0248</p>
+              <div><span>CONTEXT WINDOW</span><strong>256K</strong></div>
             </div>
             <div class="credit-assessment" data-credit-assessment="true">
-              <p>FINANCIAL ASSESSMENT</p>
+              <p>MODEL ASSESSMENT</p>
               <dl>
                 <div>
-                  <dt>TURNOVER</dt>
-                  <dd data-credit-value="true">â‚¹1.42CR</dd>
-                  <dd class="credit-period"><small>Annual</small></dd>
+                  <dt>THROUGHPUT</dt>
+                  <dd data-credit-value="true">1.42M/s</dd>
+                  <dd class="credit-period"><small>Live Avg</small></dd>
                 </div>
                 <div>
-                  <dt>PROFIT</dt>
-                  <dd data-credit-value="true">â‚¹18.6L</dd>
-                  <dd class="credit-period"><small>Annual</small></dd>
+                  <dt>LATENCY</dt>
+                  <dd data-credit-value="true">18.6ms</dd>
+                  <dd class="credit-period"><small>Live Avg</small></dd>
                 </div>
                 <div>
-                  <dt>CASH FLOW</dt>
+                  <dt>UPTIME</dt>
                   <dd data-credit-value="true">STABLE</dd>
-                  <dd class="credit-period"><small>6 Months</small></dd>
+                  <dd class="credit-period"><small>99.98%</small></dd>
                 </div>
                 <div>
-                  <dt>CREDIT</dt>
-                  <dd data-credit-value="true">742</dd>
-                  <dd class="credit-period"><small>Bureau Score</small></dd>
+                  <dt>SCORE</dt>
+                  <dd data-credit-value="true">98.4</dd>
+                  <dd class="credit-period"><small>Accuracy %</small></dd>
                 </div>
               </dl>
             </div>
             <h3 id="creditflow-title" class="credit-title"><a data-cursor="VIEW"
-                href="https://arman.kodevio.org/checkout/?add-to-cart=237">Crediflow</a></h3>
+                href="https://arman.kodevio.org/checkout/?add-to-cart=237">NEURALFLOW</a></h3>
             <div class="credit-document credit-itr" data-credit-itr="true"><svg viewBox="0 0 420 310" fill="none"
                 xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three years of income tax returns">
                 <g transform="translate(-10 -20) rotate(-6 210 165)">
@@ -6039,10 +6079,10 @@
                   <path d="M1 23H326V8q0-7 7-7h65q7 0 7 7v15H419V309H1Z" class="credit-paper"></path><text x="339"
                     y="17" fill="currentColor" font-size="9">AY <!-- -->24/25</text>
                 </g>
-                <g fill="currentColor"><text class="credit-paper-heading" x="32" y="73" font-size="31">ITR</text>
-                  <g font-size="9"><text x="283" y="59">INCOME TAX RETURN</text><text x="320" y="76">3 YEARS</text><text
-                      x="32" y="126">ASSESSEE</text><text x="32" y="157">ITR TYPE</text><text x="32"
-                      y="188">STATUS</text><text x="139" y="188">FILED</text></g>
+                <g fill="currentColor"><text class="credit-paper-heading" x="32" y="73" font-size="31">DATASET</text>
+                  <g font-size="9"><text x="283" y="59">INCOME TAX REPORT</text><text x="320" y="76">3 TIERS</text><text
+                      x="32" y="126">SOURCE</text><text x="32" y="157">FORMAT</text><text x="32"
+                      y="188">STATUS</text><text x="139" y="188">ACTIVE</text></g>
                 </g>
                 <path d="M32 93h360M124 128h190M124 159h112m12 0h112M32 204h360" class="credit-paper-rule"></path>
                 <rect x="32" y="221" width="290" height="6" fill="currentColor" opacity=".16"></rect>
@@ -6061,13 +6101,13 @@
                 <rect x="1" y="9" width="670" height="380" transform="translate(-6 -7) rotate(2.5 336 199)"
                   class="credit-paper-middle"></rect>
                 <rect x="1" y="9" width="670" height="380" class="credit-paper"></rect>
-                <g fill="currentColor"><text class="credit-paper-heading" x="33" y="70" font-size="27">BANK
-                    STATEMENT</text>
-                  <g font-size="9"><text x="465" y="69">BUSINESS ACCOUNT STATEMENT</text><text x="33" y="108">ACCOUNT
-                      TYPE</text><text x="348" y="108">PERIOD</text><text x="33" y="128" font-size="11">Current
-                      Account</text><text x="348" y="128" font-size="11">Last 6 Months</text><text x="33"
-                      y="173">DATE</text><text x="119" y="173">DESCRIPTION</text><text x="358" y="173">DEBIT</text><text
-                      x="468" y="173">CREDIT</text><text x="562" y="173">BALANCE</text></g>
+                <g fill="currentColor"><text class="credit-paper-heading" x="33" y="70" font-size="27">INFERENCE
+                    LOG</text>
+                  <g font-size="9"><text x="465" y="69">BUSINESS MODEL LOG</text><text x="33" y="108">MODEL
+                      TIER</text><text x="348" y="108">WINDOW</text><text x="33" y="128" font-size="11">Neural
+                      Pro</text><text x="348" y="128" font-size="11">Last 30 Days</text><text x="33"
+                      y="173">TIME</text><text x="119" y="173">PROMPT</text><text x="358" y="173">TOKENS</text><text
+                      x="468" y="173">SCORE</text><text x="562" y="173">STATUS</text></g>
                 </g>
                 <path d="M33 84h607M33 150h607M33 185h607M331 96v40M104 150v205M345 150v205M454 150v205M549 150v205"
                   class="credit-paper-rule"></path>
@@ -6140,13 +6180,13 @@
                 </g>
               </svg></div>
             <div class="credit-outcome" data-credit-eligible="true">
-              <p class="credit-outcome-label" data-credit-value="true">ELIGIBLE</p><span class="credit-up-to">UP
-                TO</span><strong data-credit-value="true">â‚¹18.5L</strong>
-              <div class="credit-approval" data-credit-approved="true"><span data-credit-value="true">DOCUMENTS
-                  VERIFIED</span><span data-credit-value="true" data-credit-sanction="true">SANCTIONED</span><span
-                  data-credit-value="true" data-credit-disbursed="true">DISBURSED</span></div>
+              <p class="credit-outcome-label" data-credit-value="true">DEPLOY READY</p><span class="credit-up-to">UP
+                TO</span><strong data-credit-value="true">10M</strong>
+              <div class="credit-approval" data-credit-approved="true"><span data-credit-value="true">WEIGHTS
+                  VERIFIED</span><span data-credit-value="true" data-credit-sanction="true">COMPILED</span><span
+                  data-credit-value="true" data-credit-disbursed="true">DEPLOYED</span></div>
             </div>
-          </div><a class="world-link interaction-link" aria-label="Explore project: Crediflow" data-cursor="VIEW"
+          </div><a class="world-link interaction-link" aria-label="Explore project: NEURALFLOW" data-cursor="VIEW"
             href="https://arman.kodevio.org/checkout/?add-to-cart=237">EXPLORE PROJECT <span class="interaction-arrow"
               aria-hidden="true"><svg class="navigation-arrow" viewBox="0 0 24 24" width="1em" height="1em" fill="none"
                 stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
@@ -6844,6 +6884,27 @@
       window.addEventListener('scroll', onScanScroll, { passive: true });
       window.addEventListener('resize', onScanScroll, { passive: true });
       updateScanScroll();
+    }
+    var creditPan = document.querySelector('.credit-pan');
+    var creditSec = creditPan ? creditPan.closest('article') : null;
+    if (creditSec) {
+      var creditRaf = 0;
+      var updateCreditScroll = function () {
+        creditRaf = 0;
+        var rect = creditSec.getBoundingClientRect();
+        var vh = window.innerHeight || 900;
+        var center = rect.top + rect.height * 0.5;
+        var norm = (vh * 0.5 - center) / (vh * 0.85);
+        if (norm < -1) norm = -1;
+        if (norm > 1) norm = 1;
+        creditSec.style.setProperty('--credit-scroll', norm.toFixed(4));
+      };
+      var onCreditScroll = function () {
+        if (!creditRaf) creditRaf = requestAnimationFrame(updateCreditScroll);
+      };
+      window.addEventListener('scroll', onCreditScroll, { passive: true });
+      window.addEventListener('resize', onCreditScroll, { passive: true });
+      updateCreditScroll();
     }
 }) ();
   </script>
