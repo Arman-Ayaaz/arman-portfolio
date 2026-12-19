@@ -129,31 +129,33 @@
     padding: 22px 0;
     border-bottom: 1px solid var(--line);
   }
-  .filter-tabs { display: flex; flex-wrap: wrap; gap: 24px; }
+  .filter-tabs { display: flex; flex-wrap: wrap; gap: 10px; }
   .filter-tab {
-    background: none;
-    border: none;
-    color: var(--muted);
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.16em;
-    cursor: pointer;
-    padding: 6px 0;
+    background: transparent !important;
+    border: 1px solid rgba(11, 11, 11, 0.18) !important;
+    color: rgba(11, 11, 11, 0.68) !important;
+    font-family: var(--font-mono) !important;
+    font-size: 11px !important;
+    letter-spacing: 0.14em !important;
+    cursor: pointer !important;
+    padding: 8px 18px !important;
+    border-radius: 999px !important;
+    box-shadow: none !important;
+    line-height: 1.2 !important;
     position: relative;
-    transition: color 0.25s ease;
+    transition: all 0.25s ease !important;
   }
-  .filter-tab::after {
-    content: "";
-    position: absolute;
-    left: 0; right: 0; bottom: 0;
-    height: 1.5px;
-    background: var(--signal);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  .filter-tab::after { display: none !important; }
+  .filter-tab:hover {
+    background: rgba(11, 11, 11, 0.06) !important;
+    border-color: var(--ink) !important;
+    color: var(--ink) !important;
   }
-  .filter-tab:hover, .filter-tab.is-active { color: var(--ink); }
-  .filter-tab.is-active::after { transform: scaleX(1); }
+  .filter-tab.is-active {
+    background: var(--ink) !important;
+    border-color: var(--ink) !important;
+    color: var(--bg) !important;
+  }
   .work-count {
     font-family: var(--font-mono);
     font-size: 11px;
