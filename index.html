@@ -3716,6 +3716,37 @@
       z-index: 26
     }
 
+    @keyframes arcReactorPulse {
+      0%, 100% {
+        filter: drop-shadow(0 0 12px rgba(255, 59, 18, .55)) drop-shadow(0 0 28px rgba(255, 59, 18, .32));
+      }
+      50% {
+        filter: drop-shadow(0 0 20px rgba(255, 59, 18, .85)) drop-shadow(0 0 46px rgba(255, 92, 40, .48));
+      }
+    }
+
+    .eigna-repair:hover {
+      transform: translateY(-8px) scale(1.04);
+      animation: arcReactorPulse 1.6s ease-in-out infinite;
+    }
+
+    .eigna-repair svg circle,
+    .eigna-repair svg rect {
+      transition: fill .3s ease, stroke .3s ease, stroke-width .3s ease
+    }
+
+    .eigna-repair:hover svg circle {
+      fill: rgba(255, 59, 18, .28);
+      stroke: #FF3B12;
+      stroke-width: 2.2
+    }
+
+    .eigna-repair:hover svg rect:last-of-type {
+      fill: rgba(255, 59, 18, .10);
+      stroke: #FF3B12;
+      stroke-width: 1.8
+    }
+
     .eigna-lease {
       z-index: 21;
       width: 14.5%;
@@ -3974,6 +4005,37 @@
       transform: translateY(-6px) scale(1.025);
       filter: drop-shadow(0 12px 24px rgba(17, 17, 17, .12));
       z-index: 26
+    }
+
+    @keyframes arcReactorPulse {
+      0%, 100% {
+        filter: drop-shadow(0 0 12px rgba(255, 59, 18, .55)) drop-shadow(0 0 28px rgba(255, 59, 18, .32));
+      }
+      50% {
+        filter: drop-shadow(0 0 20px rgba(255, 59, 18, .85)) drop-shadow(0 0 46px rgba(255, 92, 40, .48));
+      }
+    }
+
+    .eigna-repair:hover {
+      transform: translateY(-8px) scale(1.04);
+      animation: arcReactorPulse 1.6s ease-in-out infinite;
+    }
+
+    .eigna-repair svg circle,
+    .eigna-repair svg rect {
+      transition: fill .3s ease, stroke .3s ease, stroke-width .3s ease
+    }
+
+    .eigna-repair:hover svg circle {
+      fill: rgba(255, 59, 18, .28);
+      stroke: #FF3B12;
+      stroke-width: 2.2
+    }
+
+    .eigna-repair:hover svg rect:last-of-type {
+      fill: rgba(255, 59, 18, .10);
+      stroke: #FF3B12;
+      stroke-width: 1.8
     }
 
     .eigna-lease {
