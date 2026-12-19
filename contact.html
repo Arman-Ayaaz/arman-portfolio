@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Armaan</title>
+<style>
+  :root{--bg:#f2efe9;--ink:#0b0b0b;--muted:rgba(11,11,11,0.56);--line:rgba(11,11,11,0.14);--signal:#ff3b12;--font-sans:"Inter",system-ui,-apple-system,BlinkMacSystemFont,sans-serif;--font-mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg)!important;color:var(--ink)!important;font-family:var(--font-sans)!important;-webkit-font-smoothing:antialiased;overflow-x:clip}
+  .contact-shell a{color:inherit!important;text-decoration:none!important}
+  .contact-shell p{margin:0!important}
+  .contact-shell h1,.contact-shell h2,.contact-shell h3{color:var(--ink)!important;margin:0!important;font-family:var(--font-sans)!important}
+  .site-header{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:22px clamp(20px,4.5vw,64px);background:rgba(242,239,233,0.9);backdrop-filter:blur(14px);border-bottom:1px solid rgba(11,11,11,0.08)}
+  .wordmark{font-weight:800;font-size:15px;letter-spacing:.16em;color:var(--ink)!important}
+  .site-nav{display:flex;gap:clamp(18px,2.8vw,38px);font-family:var(--font-mono);font-size:11px;letter-spacing:.16em}
+  .site-nav a{color:var(--ink)!important;opacity:.62;transition:opacity .25s ease,color .25s ease}
+  .site-nav a:hover,.site-nav a.active{opacity:1;color:var(--signal)!important}
+  .contact-shell{max-width:1440px;margin:0 auto;padding:138px clamp(20px,4.5vw,64px) 110px}
+  .kicker{font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;color:var(--signal);margin-bottom:18px;display:flex;align-items:center;gap:12px}
+  .kicker::before{content:"";width:30px;height:1.5px;background:var(--signal)}
+  .contact-head{padding-bottom:44px;border-bottom:1px solid var(--line)}
+  .contact-head h1{font-size:clamp(3.2rem,8.4vw,7.8rem)!important;font-weight:800!important;line-height:.88!important;letter-spacing:-.045em!important}
+  .contact-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(300px,0.8fr);gap:clamp(36px,5vw,84px);padding-top:56px;align-items:start}
+  .inquiry-form{display:flex;flex-direction:column;gap:26px}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .field{display:flex;flex-direction:column;gap:8px}
+  .field label{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.16em;color:var(--muted)}
+  .field input,.field textarea{width:100%!important;background:transparent!important;border:none!important;border-bottom:1px solid rgba(11,11,11,0.28)!important;border-radius:0!important;padding:12px 0!important;font-family:var(--font-sans)!important;font-size:15px!important;color:var(--ink)!important;outline:none!important;box-shadow:none!important;transition:border-color .25s ease!important}
+  .field input:focus,.field textarea:focus{border-bottom-color:var(--signal)!important}
+  .scope-group{display:flex;flex-wrap:wrap;gap:10px;padding-top:4px}
+  .scope-chip{background:none!important;border:1px solid rgba(11,11,11,0.22)!important;border-radius:4px!important;padding:8px 14px!important;font-family:var(--font-mono)!important;font-size:11px!important;letter-spacing:.12em!important;color:var(--ink)!important;cursor:pointer!important;box-shadow:none!important;transition:all .2s ease!important}
+  .scope-chip.is-selected{background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important}
+  .submit-btn{align-self:flex-start;padding:16px 34px!important;background:var(--signal)!important;color:#f2efe9!important;border:none!important;border-radius:999px!important;font-family:var(--font-mono)!important;font-size:12px!important;letter-spacing:.16em!important;cursor:pointer!important;box-shadow:none!important;transition:transform .25s ease,box-shadow .25s ease!important}
+  .submit-btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(255,59,18,0.35)!important}
+  .form-status{font-family:var(--font-mono);font-size:12px;color:var(--signal);min-height:18px}
+  .info-card{background:#0b0b0b;color:#f2efe9;border-radius:12px;padding:34px;box-shadow:0 24px 60px rgba(11,11,11,0.14);display:flex;flex-direction:column;gap:28px}
+  .avail-badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.16em;color:#f2efe9}
+  .avail-badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--signal);box-shadow:0 0 10px var(--signal)}
+  .info-block{padding-top:20px;border-top:1px solid rgba(242,239,233,0.12);display:flex;flex-direction:column;gap:6px}
+  .info-block span{font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;color:rgba(242,239,233,0.5)}
+  .info-block a,.info-block strong{font-size:16px;font-weight:600;color:#f2efe9!important;transition:color .25s ease}
+  .info-block a:hover{color:var(--signal)!important}
+  @media (max-width:900px){.contact-grid,.form-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="site-header"><a class="wordmark" href="https://arman.kodevio.org/">ARMAAN</a><nav class="site-nav" aria-label="Primary navigation"><a href="https://arman.kodevio.org/#capabilities">CAPABILITIES</a><a href="https://arman.kodevio.org/projects/">PROJECTS</a><a href="https://arman.kodevio.org/about/">ABOUT</a><a class="active" href="https://arman.kodevio.org/contact/">CONTACT</a></nav></header>
+<main class="contact-shell">
+<section class="contact-head"><p class="kicker">START A CONVERSATION</p><h1>LET'S<br>TALK.</h1></section>
+<section class="contact-grid">
+<form class="inquiry-form" id="contactForm">
+<div class="form-row"><div class="field"><label for="cName">YOUR NAME</label><input id="cName" name="name" type="text" required placeholder="Your name"/></div><div class="field"><label for="cEmail">YOUR EMAIL</label><input id="cEmail" name="email" type="email" required placeholder="you@example.com"/></div></div>
+<div class="field"><label>PROJECT TYPE</label><div class="scope-group" id="scopeGroup"><button type="button" class="scope-chip is-selected" data-val="Website">WEBSITE</button><button type="button" class="scope-chip" data-val="E-Commerce">E-COMMERCE</button><button type="button" class="scope-chip" data-val="AI System">AI SYSTEM</button><button type="button" class="scope-chip" data-val="Redesign">REDESIGN</button></div></div>
+<div class="field"><label for="cMsg">TELL ME ABOUT YOUR PROJECT</label><textarea id="cMsg" name="message" rows="4" required placeholder="Timeline, goals, or a link to your current site..."></textarea></div>
+<button class="submit-btn" type="submit">SEND MESSAGE &#8599;</button>
+<p class="form-status" id="formStatus" role="status"></p>
+</form>
+<aside class="info-card">
+<span class="avail-badge">AVAILABLE FOR NEW PROJECTS</span>
+<div class="info-block"><span>DIRECT EMAIL</span><a href="mailto:contact@arman.kodevio.org">contact@arman.kodevio.org</a></div>
+<div class="info-block"><span>GITHUB</span><a href="https://github.com/Arman-Ayaaz" target="_blank" rel="noopener noreferrer">github.com/Arman-Ayaaz &#8599;</a></div>
+<div class="info-block"><span>PORTFOLIO</span><a href="https://arman.kodevio.org/projects/">arman.kodevio.org/projects &#8599;</a></div>
+<div class="info-block"><span>RESPONSE TIME</span><strong>Within 24 Hours</strong></div>
+</aside>
+</section>
+</main>
+<script>
+(function(){
+  var chips=document.querySelectorAll('.scope-chip');
+  chips.forEach(function(ch){
+    ch.addEventListener('click',function(){
+      chips.forEach(function(c){c.classList.remove('is-selected');});
+      ch.classList.add('is-selected');
+    });
+  });
+  var form=document.getElementById('contactForm');
+  var status=document.getElementById('formStatus');
+  if(form){
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      if(status){status.textContent='Message received — Armaan will reply within 24 hours.';}
+      form.reset();
+    });
+  }
+})();
+</script>
+</body>
+</html>
