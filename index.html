@@ -3698,6 +3698,24 @@
       left: 6%
     }
 
+    .eigna-lease,
+    .eigna-inspection,
+    .eigna-repair,
+    .eigna-book {
+      pointer-events: auto;
+      cursor: pointer;
+      transition: transform .35s cubic-bezier(.22, 1, .36, 1), filter .35s ease
+    }
+
+    .eigna-lease:hover,
+    .eigna-inspection:hover,
+    .eigna-repair:hover,
+    .eigna-book:hover {
+      transform: translateY(-6px) scale(1.025);
+      filter: drop-shadow(0 12px 24px rgba(17, 17, 17, .12));
+      z-index: 26
+    }
+
     .eigna-lease {
       z-index: 21;
       width: 14.5%;
@@ -3940,7 +3958,25 @@
         top: var(--eigna-flat-top)
       }
 
-      .eigna-lease {
+      .eigna-lease,
+    .eigna-inspection,
+    .eigna-repair,
+    .eigna-book {
+      pointer-events: auto;
+      cursor: pointer;
+      transition: transform .35s cubic-bezier(.22, 1, .36, 1), filter .35s ease
+    }
+
+    .eigna-lease:hover,
+    .eigna-inspection:hover,
+    .eigna-repair:hover,
+    .eigna-book:hover {
+      transform: translateY(-6px) scale(1.025);
+      filter: drop-shadow(0 12px 24px rgba(17, 17, 17, .12));
+      z-index: 26
+    }
+
+    .eigna-lease {
         width: var(--eigna-lease-span);
         left: 8%;
         top: var(--eigna-lease-top);
