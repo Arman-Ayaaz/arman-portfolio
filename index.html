@@ -5302,15 +5302,30 @@
             <div class="world-object eigna-repair" data-eigna="repair" data-thread-scrub="true">
               <svg viewBox="0 0 400 275" fill="none" xmlns="http://www.w3.org/2000/svg" role="img"
                 aria-label="AI processor core deployed with 99.98 percent accuracy">
-                <g class="eigna-wrench" stroke="currentColor" stroke-width="1" stroke-linejoin="round"
-                  transform="translate(22 14) rotate(-8 95 95)">
-                  <rect x="34" y="34" width="122" height="122" rx="10" fill="var(--world-bg)" />
-                  <rect x="54" y="54" width="82" height="82" rx="4" />
-                  <rect x="74" y="74" width="42" height="42" rx="2" stroke="var(--signal)" stroke-width="1.2" />
-                  <circle cx="95" cy="95" r="8" stroke="var(--signal)" stroke-width="1.2" />
-                  <path
-                    d="M56 34V16M76 34V16M95 34V16M114 34V16M134 34V16M56 156v18M76 156v18M95 156v18M114 156v18M134 156v18M34 56H16M34 76H16M34 95H16M34 114H16M34 134H16M156 56h18M156 76h18M156 95h18M156 114h18M156 134h18"
-                    opacity=".7" />
+                <g class="eigna-wrench" stroke="currentColor" stroke-width="1" stroke-linejoin="round" transform="translate(22 14) rotate(-8 95 95)">
+                  <!-- Outer Reactor Housing -->
+                  <circle cx="95" cy="95" r="76" fill="var(--world-bg)" stroke-width="1.2" />
+                  <circle cx="95" cy="95" r="68" stroke-width=".75" opacity=".55" />
+                  <!-- 10 Radial Arc Reactor Coils -->
+                  <g class="arc-coils" stroke="currentColor" stroke-width="1.1">
+                    <rect x="90" y="21" width="10" height="18" rx="1.5" transform="rotate(0 95 95)" />
+                    <rect x="90" y="21" width="10" height="18" rx="1.5" transform="rotate(36 95 95)" />
+                    <rect x="90" y="21" width="10" height="18" rx="1.5" transform="rotate(72 95 95)" />
+                    <rect x="90" y="21" width="10" height="18" rx="1.5" transform="rotate(108 95 95)" />
+                    <rect x="90" y="21" width="10" height="18" rx="1.5" transform="rotate(144 95 95)" />
+                    <rect x="90" y="21" width="10" height="18" rx="1.5" transform="rotate(180 95 95)" />
+                    <rect x="90" y="21" width="10" height="18" rx="1.5" transform="rotate(216 95 95)" />
+                    <rect x="90" y="21" width="10" height="18" rx="1.5" transform="rotate(252 95 95)" />
+                    <rect x="90" y="21" width="10" height="18" rx="1.5" transform="rotate(288 95 95)" />
+                    <rect x="90" y="21" width="10" height="18" rx="1.5" transform="rotate(324 95 95)" />
+                  </g>
+                  <!-- Inner Concentric Rings -->
+                  <circle cx="95" cy="95" r="48" stroke-width="1" />
+                  <circle cx="95" cy="95" r="36" stroke="var(--signal)" stroke-width="1.2" />
+                  <!-- Triangular Energy Aperture + Glowing Core -->
+                  <polygon points="95,64 122,111 68,111" stroke="var(--signal)" stroke-width="1.1" fill="none" />
+                  <circle class="arc-core" cx="95" cy="95" r="14" stroke="var(--signal)" stroke-width="1.4" />
+                  <circle cx="95" cy="95" r="5" fill="var(--signal)" stroke="none" />
                 </g>
                 <g class="eigna-repair-desktop">
                   <g fill="currentColor" font-size="11">
